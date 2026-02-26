@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane style="-fx-background-color: linear-gradient(to bottom right, #ffe4c4, #ffdead);                -fx-font-family: 'Segoe UI';" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.restaurent.RestaurantController">
+
+    <GridPane fx:id="mainGrid" alignment="CENTER" hgap="15" style="-fx-padding: 12;" vgap="15">
+
+        <!-- Columns -->
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50" />
+            <ColumnConstraints percentWidth="50" />
+        </columnConstraints>
+
+        <!-- Rows -->
+        <rowConstraints>
+            <RowConstraints percentHeight="35" />
+            <RowConstraints percentHeight="35" />
+            <RowConstraints percentHeight="30" />
+        </rowConstraints>
+
+        <!-- DINNER -->
+        <TitledPane prefHeight="158.0" prefWidth="164.0" style="-fx-font-size: 14px;                    -fx-font-weight: bold;                    -fx-border-color: #cfa57a;                    -fx-border-width: 1;                    -fx-background-radius: 10;" text="DINNER" GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+            <VBox spacing="6" style="-fx-padding: 6;">
+                <HBox spacing="6">
+                    <CheckBox fx:id="chkFood1" />
+                    <Spinner fx:id="qtyFood1" prefWidth="60" />
+                </HBox>
+                <HBox spacing="6">
+                    <CheckBox fx:id="chkFood2" />
+                    <Spinner fx:id="qtyFood2" prefWidth="60" />
+                </HBox>
+
+                <HBox spacing="6">
+                    <CheckBox fx:id="chkFood3" />
+                    <Spinner fx:id="qtyFood3" prefWidth="60" />
+                </HBox>
+            </VBox>
+        </TitledPane>
+
+        <!-- DESSERT -->
+        <TitledPane style="-fx-font-size: 14px;                    -fx-font-weight: bold;                    -fx-border-color: #cfa57a;                    -fx-border-width: 1;                    -fx-background-radius: 10;" text="DESSERT" GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+            <VBox spacing="6" style="-fx-padding: 6;">
+                <RadioButton fx:id="rbDessert1" />
+                <RadioButton fx:id="rbDessert2" />
+                <RadioButton fx:id="rbDessert3" />
+            </VBox>
+        </TitledPane>
+
+        <!-- DRINKS -->
+        <TitledPane style="-fx-font-size: 14px;                    -fx-font-weight: bold;                    -fx-border-color: #cfa57a;                    -fx-border-width: 1;                    -fx-background-radius: 10;" text="DRINKS" GridPane.columnIndex="0" GridPane.rowIndex="1">
+
+            <VBox spacing="6" style="-fx-padding: 6;">
+      
+                   <ImageView fitHeight="61.0" fitWidth="82.0">
+                    <image>
+                        <Image url="@rice_chicken.png" />
+                    </image>
+                </ImageView>
+                <ComboBox fx:id="comboDrinks" prefWidth="140" promptText="Drink" />
+            </VBox>
+        </TitledPane>
+
+        <!-- PAYMENT -->
+        <VBox spacing="6" style="-fx-padding: 6;                      -fx-border-color: #cfa57a;                      -fx-border-width: 1;                      -fx-background-radius: 10;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+
+            <TextField fx:id="txtTotal" prefHeight="25" promptText="Total" />
+            <TextField fx:id="txtPaid" prefHeight="25" promptText="Paid" />
+            <TextField fx:id="txtChange" prefHeight="25" promptText="Change" />
+
+            <ImageView fitHeight="60" fitWidth="120">
+                <image>
+                    <Image url="@custard_jelly.png" />
+                </image>
+            </ImageView>
+        </VBox>
+
+        <!-- BUTTONS -->
+        <HBox alignment="CENTER" spacing="8" GridPane.columnSpan="2" GridPane.rowIndex="2">
+
+            <Button onAction="#calculateTotal" style="-fx-background-color:#ff9800;                        -fx-text-fill:white;                        -fx-font-size:12px;                        -fx-background-radius:15;                        -fx-padding:5 12;" text="Total" />
+
+            <Button onAction="#calculateChange" style="-fx-background-color:#fdd835;                        -fx-text-fill:black;                        -fx-font-size:12px;                        -fx-background-radius:15;                        -fx-padding:5 12;" text="Change" />
+
+            <Button onAction="#resetSystem" style="-fx-background-color:#ff9800;                        -fx-text-fill:white;                        -fx-font-size:12px;                        -fx-background-radius:15;                        -fx-padding:5 12;" text="Reset" />
+
+            <Button onAction="#exitSystem" style="-fx-background-color:#e53935;                        -fx-text-fill:white;                        -fx-font-size:12px;                        -fx-background-radius:15;                        -fx-padding:5 12;" text="Exit" />
+
+            <Button onAction="#openFileManager" style="-fx-background-color:#ff9800;                        -fx-text-fill:white;                        -fx-font-size:12px;                        -fx-background-radius:15;                        -fx-padding:5 12;" text="Sales slip" />
+        </HBox>
+
+    </GridPane>
+
+</StackPane>
